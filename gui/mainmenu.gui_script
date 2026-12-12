@@ -17,7 +17,7 @@ function init(self)
 	end
 
 	local text = gui.get_node(CO.GUI_VERSION)
-	gui.set_text(text, sys.get_config("project.version"))
+	gui.set_text(text, sys.get_config_string("project.version", "-"))
 
 	if(MA.isMusic()) then
 		msg.post("controller:/controller", CO.MUSIC_START)
@@ -45,7 +45,7 @@ local function screenLoadedNewResume()
 end
 
 function on_input(self, action_id, action)
-	local group = GO.group("group1", function()
+	local group = GO.group("group1", nil, nil, function()
 		GO.button(CO.GUI_PLAY, action_id, action, function(button)
 			msg.post("controller:/controller", CO.SOUND_MENU)
 			MO.preload(CO.SCREEN_NEWRESUME, screenLoadedNewResume)

@@ -1,19 +1,17 @@
 local M = {}
 
 local CO = require "main.constants"
-local RE = require "rendercam.rendercam"
 local ST = require "main.storage"
 
 function M.getTile(pos)
-	local tx = math.floor(pos.x / CO.TILE_W) + 1
-	local ty = math.floor(pos.y / CO.TILE_H) + 1
-	M.log("####################### " ..tx .. ", " .. ty)
+	local tx = math.floor((pos.x - 1080/2) / CO.TILE_W) + 1
+	local ty = math.floor((pos.y - 1920/2) / CO.TILE_H) + 1
 	return vmath.vector3(tx, ty, 0)
 end
 
 function M.getTileCenterPosition(tile)
-	local orbX = tile.x * CO.TILE_W - CO.TILE_W / 2;
-	local orbY = tile.y * CO.TILE_H - CO.TILE_H / 2;
+	local orbX = 1080/2 + tile.x * CO.TILE_W - CO.TILE_W / 2;
+	local orbY = 1920/2 + tile.y * CO.TILE_H - CO.TILE_H / 2;
 	return vmath.vector3(orbX, orbY, 1)		
 end
 
@@ -72,7 +70,7 @@ function M.deleteOrbAnimated(orb, delay, callback)
 end
 
 function M.getWorldPos(x, y)
-	return RE.screen_to_world_2d(x, y)		
+	return camera.screen_to_world(vmath.vector3(x, y, 0), "/go#camera")
 end
 
 function M.indexOf(table, value)

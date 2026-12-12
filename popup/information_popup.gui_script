@@ -28,7 +28,7 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	local group = GO.group("group1", function()
+	local group = GO.group("group1", nil, nil, function()
 		GO.button(CO.GUI_WINDOW, action_id, action, function(button)
 			local data = MO.data(PO.INFORMATION_POPUP)
 			local callback = data.okCallback
